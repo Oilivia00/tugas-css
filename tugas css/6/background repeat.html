@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Animated Wave Background</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #4facfe;
+        overflow: hidden;
+    }
+
+    .wave {
+        position: absolute;
+        bottom: 0;
+        width: 200%;
+        height: 200px;
+        background: rgba(255,255,255,0.4);
+        border-radius: 100%;
+        animation: waveAnim 6s infinite linear;
+    }
+
+    @keyframes waveAnim {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="wave"></div>
+
+</body>
+</html>

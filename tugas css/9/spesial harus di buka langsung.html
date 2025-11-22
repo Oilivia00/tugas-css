@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Love Text: aku sayang kamu</title>
+<style>
+  :root{
+    --bg: #000;
+    --neon: #ff2b6e;
+    --neon2: #ff7bb0;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  .wrap{
+    width:520px;
+    max-width:90vw;
+    aspect-ratio:1/1;
+    display:grid;
+    place-items:center;
+  }
+
+  svg{ width:100%; height:100%; display:block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <!-- Glow -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="8" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <!-- Pattern Text -->
+        <pattern id="animPattern" width="360" height="120" patternUnits="userSpaceOnUse" patternTransform="translate(0,0)">
+          <rect width="100%" height="100%" fill="transparent"/>
+          
+          <!-- LINE 1 -->
+          <text x="0" y="28" font-size="20" font-weight="700" font-family="Arial Black" fill="#ff93b7">
+            <tspan>aku sayang kamu • aku sayang kamu • aku sayang kamu • </tspan>
+          </text>
+
+          <!-- LINE 2 -->
+          <text x="0" y="68" font-size="20" font-weight="700" font-family="Arial Black" fill="#ff7bb0">
+            <tspan>aku sayang kamu • aku sayang kamu • aku sayang kamu • </tspan>
+          </text>
+
+          <!-- LINE 3 -->
+          <text x="0" y="108" font-size="20" font-weight="700" font-family="Arial Black" fill="#ff5a90">
+            <tspan>aku sayang kamu • aku sayang kamu • aku sayang kamu • </tspan>
+          </text>
+
+          <!-- Animation -->
+          <animateTransform attributeName="patternTransform" type="translate"
+            from="0 0" to="-180 0" dur="8s" repeatCount="indefinite" />
+        </pattern>
+
+        <!-- Perfect Heart Shape -->
+        <path id="heartPath"
+          d="
+            M300 520
+            C 120 400 40 270 150 160
+            C 230 90 300 140 300 200
+            C 300 140 370 90 450 160
+            C 560 270 480 400 300 520
+            Z" />
+      </defs>
+
+      <!-- Glow Outline -->
+      <use href="#heartPath" fill="none" stroke="url(#animPattern)" stroke-width="28"
+           stroke-linejoin="round" filter="url(#glow)" opacity="0.9" />
+
+      <!-- Heart Filled With Text -->
+      <use href="#heartPath" fill="url(#animPattern)" stroke="none" />
+
+      <!-- Clean Outline -->
+      <use href="#heartPath" fill="none" stroke="#ff2b6e" stroke-width="4" stroke-linejoin="round" />
+
+      <!-- Center Title -->
+      <g transform="translate(300,260) rotate(20)">
+        <text x="0" y="0" text-anchor="middle" font-family="Arial Black" 
+              font-size="42" fill="#ffffff"
+              style="filter: drop-shadow(0 0 10px rgba(255,255,255,0.65));">
+          aku sayang kamu
+        </text>
+      </g>
+
+    </svg>
+  </div>
+</body>
+</html>

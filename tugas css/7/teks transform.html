@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contoh Text Transform</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      padding: 28px;
+      color: #222;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #dee1eb;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    .title {
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    /* === Text Transform Classes === */
+    .uppercase     { text-transform: uppercase; }
+    .lowercase     { text-transform: lowercase; }
+    .capitalize    { text-transform: capitalize; }
+    .none          { text-transform: none; }
+    .full-width    { text-transform: full-width; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h2 class="title">1. Uppercase</h2>
+    <p class="uppercase">contoh teks berubah menjadi huruf kapital semua.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">2. Lowercase</h2>
+    <p class="lowercase">INI ADALAH CONTOH TEKS LOWERCASE.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">3. Capitalize</h2>
+    <p class="capitalize">setiap kata pada kalimat ini akan menjadi capital di awal.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">4. None (Tidak berubah)</h2>
+    <p class="none">TeKs Ini TiDaK aKaN DiUbAh SaMa SeKaLi.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">5. Full-width (Gaya karakter Asia / Monospasi)</h2>
+    <p class="full-width">Text full width example 123</p>
+  </div>
+
+</div>
+
+</body>
+</html>

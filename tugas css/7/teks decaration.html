@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contoh Text Decoration</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      padding: 30px;
+      color: #222;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid #e0e3ec;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .title {
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    /* === Text Decoration Styles === */
+    .underline         { text-decoration: underline; }
+    .overline          { text-decoration: overline; }
+    .line-through      { text-decoration: line-through; }
+    .underline-double  { text-decoration: underline double; }
+    .underline-dotted  { text-decoration: underline dotted; }
+    .underline-dashed  { text-decoration: underline dashed; }
+    .underline-wavy    { text-decoration: underline wavy; }
+    .underline-red     { text-decoration: underline; text-decoration-color: red; }
+    .underline-offset  { text-decoration: underline; text-underline-offset: 6px; }
+    .decoration-thick  { text-decoration: underline; text-decoration-thickness: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h2 class="title">1. Underline (Garis Bawah)</h2>
+    <p class="underline">Ini contoh teks dengan underline.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">2. Overline (Garis Atas)</h2>
+    <p class="overline">Ini contoh teks dengan overline.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">3. Line-through (Coret)</h2>
+    <p class="line-through">Teks ini dicoret.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">4. Double Underline</h2>
+    <p class="underline-double">Ini contoh double underline.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">5. Dotted Underline</h2>
+    <p class="underline-dotted">Underline tipe dotted (titik–titik).</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">6. Dashed Underline</h2>
+    <p class="underline-dashed">Underline tipe garis putus-putus.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">7. Wavy Underline</h2>
+    <p class="underline-wavy">Underline bergelombang.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">8. Colored Underline</h2>
+    <p class="underline-red">Underline warna merah.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">9. Underline Offset</h2>
+    <p class="underline-offset">Underline dengan jarak offset lebih jauh.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="title">10. Thick Underline</h2>
+    <p class="decoration-thick">Underline tebal.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

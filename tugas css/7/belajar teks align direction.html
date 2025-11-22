@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contoh Campuran Arab + Latin + Angka</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Amiri", serif;
+      background: #f6f7fb;
+      padding: 28px;
+      color: #111;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #dadfec;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    h2 { margin-top: 0; }
+
+    /* RTL untuk Arab */
+    .arab {
+      direction: rtl;
+      unicode-bidi: embed;
+      font-size: 20px;
+      line-height: 1.9;
+    }
+
+    /* LTR blok untuk teks Latin di dalam blok Arab */
+    .latin {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: Arial, sans-serif;
+    }
+
+    /* alignment */
+    .align-left     { text-align: left; }
+    .align-center   { text-align: center; }
+    .align-right    { text-align: right; }
+    .align-justify  { text-align: justify; }
+    .start          { text-align: start; }
+    .end            { text-align: end; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 1. Teks Arab + Latin dalam satu paragraf -->
+  <div class="card arab">
+    <h2>1. Campuran Arab + Latin + Angka (Normal)</h2>
+    هذا نص عربي يحتوي على كلمة 
+    <span class="latin">"Website"</span> 
+    وأيضًا رقم 
+    <span class="latin">2025</span> 
+    داخل kalimat.
+  </div>
+
+  <!-- 2. Justify -->
+  <div class="card arab align-justify">
+    <h2>2. Justify dengan Latin & Angka</h2>
+    في هذا المثال نكتب جملة عربية تحتوي على رابط 
+    <span class="latin">www.example.com</span> 
+    ورقم 
+    <span class="latin">12345</span> 
+    مع محاذاة النص بالكامل ليبدو منسّقًا بشكل جميل.
+  </div>
+
+  <!-- 3. Center -->
+  <div class="card arab align-center">
+    <h2>3. Center (Tengah)</h2>
+    هذا مثال آخر يوجد فيه نص باللغة العربية مع كلمة 
+    <span class="latin">Google</span>
+    ورقم 
+    <span class="latin">99</span> 
+    في الوسط.
+  </div>
+
+  <!-- 4. LTR block di dalam paragraf RTL -->
+  <div class="card arab">
+    <h2>4. Menampilkan blok LTR yang rapi</h2>
+    أحيانًا نحتاج إلى كتابة نص عربي ثم إضافة فقرة كاملة باللغة الإنجليزية:
+    <br><br>
+
+    <div class="latin" style="padding:10px; border:1px solid #ccc; border-radius:8px;">
+      This is an English paragraph shown inside an Arabic context.  
+      It stays left-aligned and follows normal LTR flow.
+    </div>
+  </div>
+
+  <!-- 5. Perbandingan: tanpa isolasi vs dengan isolasi -->
+  <div class="card arab">
+    <h2>5. Perbandingan: Tanpa isolasi vs Dengan isolate</h2>
+
+    <p><strong>Tanpa isolasi (berantakan):</strong></p>
+    هذا مثال رقم 12345 داخل النص وقد تبدو الأرقام في المكان غير الصحيح.
+
+    <p><strong>Dengan <code>unicode-bidi: isolate;</code> (rapi):</strong></p>
+    هذا مثال رقم <span class="latin">12345</span> داخل النص والمحاذاة صحيحة.
+  </div>
+
+</div>
+
+</body>
+</html>

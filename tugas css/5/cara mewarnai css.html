@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cara Mewarnai Teks dengan CSS</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    /* 1. Warna teks dasar */
+    .merah {
+        color: red;
+    }
+
+    .biru-hex {
+        color: #1e90ff;
+    }
+
+    .hijau-rgb {
+        color: rgb(34, 139, 34);
+    }
+
+    /* 2. Hover */
+    a {
+        color: #0b5fff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        color: #ff6b6b;
+    }
+
+    /* 3. Teks gradien */
+    .gradient {
+        font-size: 40px;
+        font-weight: bold;
+        background: linear-gradient(90deg, #ff6b6b, #f7b733, #6a11cb);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* 4. Outline / stroke */
+    .outline {
+        font-size: 32px;
+        color: white;
+        -webkit-text-stroke: 1px black;
+    }
+</style>
+</head>
+
+<body>
+
+    <h2>1. Warna Teks Biasa</h2>
+    <p class="merah">Teks ini berwarna merah.</p>
+    <p class="biru-hex">Teks ini berwarna biru (hex).</p>
+    <p class="hijau-rgb">Teks ini berwarna hijau (rgb).</p>
+
+    <h2>2. Warna saat Hover</h2>
+    <a href="#">Arahkan mouse ke tulisan ini</a>
+
+    <h2>3. Teks Gradien</h2>
+    <p class="gradient">Ini adalah teks dengan warna gradien!</p>
+
+    <h2>4. Teks dengan Outline / Stroke</h2>
+    <p class="outline">Teks Outline</p>
+
+</body>
+</html>

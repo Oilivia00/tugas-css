@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contoh Selektor Atribut CSS</title>
+  <style>
+    /* Styling umum */
+    body{font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; padding:24px; line-height:1.5}
+    h1{font-size:1.6rem}
+    .grid{display:grid; gap:12px; grid-template-columns: repeat(auto-fit,minmax(240px,1fr));}
+    .card{padding:12px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06);background:#fff}
+    .stage{padding:8px;margin-top:8px;border-radius:6px;background:#f7f7f9}
+    small{color:#666}
+
+    /* Contoh: [attr] — pilih elemen yang memiliki atribut terlepas dari nilainya */
+    [data-feature]{outline:3px dashed rgba(99,102,241,0.25)}
+
+    /* [attr="value"] — atribut sama persis dengan value */
+    a[target="_blank"]{background:#e8f6ff;padding:4px;border-radius:4px}
+
+    /* [attr~="word"] — atribut yang berisi kata terpisah oleh spasi */
+    [class~="badge"]{font-weight:600}
+
+    /* [attr|="value"] — cocok jika atribut sama dengan value atau value diikuti '-' (sering untuk bahasa) */
+    [lang|="en"]{border-left:4px solid #cfe8ff;padding-left:8px}
+
+    /* ^=$ starts-with, $= ends-with, *= contains */
+    a[href^="https://"]{color: #0a58ca}
+    a[href$=".pdf"]{font-style:italic}
+    img[src*="avatar"]{box-shadow:0 4px 14px rgba(0,0,0,0.08)}
+
+    /* Contoh kompleks: memilih input yang memiliki placeholder dimulai dengan "Cari" */
+    input[placeholder^="Cari"]{background:#fff9e6}
+
+    /* Menargetkan elemen dengan atribut data-* tertentu dan nilai tertentu */
+    [data-role="cta"]{display:inline-block;padding:8px 12px;border-radius:6px;background:#10b981;color:white;text-decoration:none}
+
+    /* Menggabungkan selektor atribut dengan pseudo-class */
+    button[disabled]{opacity:.5;cursor:not-allowed}
+  </style>
+</head>
+<body>
+  <h1>Contoh Selektor Atribut CSS</h1>
+  <p>File ini menunjukkan berbagai jenis selektor atribut CSS beserta contoh HTML yang cocok. Lihat tiap kotak dan perhatikan gaya yang berubah sesuai selector.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>[attr]</h2>
+      <p><small>Mencocokkan elemen yang memiliki atribut, terlepas dari nilainya.</small></p>
+      <div class="stage">
+        <div data-feature>Box ini punya <code>data-feature</code> — selektor <code>[data-feature]</code> akan memilihnya.</div>
+        <div>Box ini <em>tidak</em> punya atribut tersebut, jadi tidak dipilih.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>[attr="value"]</h2>
+      <p><small>Mencocokkan atribut yang persis sama dengan nilai tertentu.</small></p>
+      <div class="stage">
+        <a href="https://example.com" target="_blank">Link (target="_blank")</a>
+        <br>
+        <a href="https://example.com">Link biasa (tanpa target)</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>[attr~="word"]</h2>
+      <p><small>Mencocokkan salah satu kata yang dipisah spasi pada atribut.</small></p>
+      <div class="stage">
+        <span class="badge highlight">Ini span dengan <code>class="badge highlight"</code></span>
+        <br>
+        <span class="pill">Ini span dengan <code>class="pill"</code> (tidak cocok)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>[attr|="value"]</h2>
+      <p><small>Biasanya dipakai untuk bahasa: cocok jika sama atau diikuti tanda minus (mis. en-GB).</small></p>
+      <div class="stage">
+        <p lang="en">Teks berbahasa Inggris (lang="en")</p>
+        <p lang="en-GB">Teks Inggris (en-GB)</p>
+        <p lang="id">Teks bahasa Indonesia</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>^=, $=, *=</h2>
+      <p><small>Mulai-dengan, berakhir-dengan, dan mengandung.</small></p>
+      <div class="stage">
+        <a href="https://secure.example.com/file.pdf">Link ke PDF (diakhiri .pdf)</a>
+        <br>
+        <a href="http://insecure.example.com">Link HTTP</a>
+        <br>
+        <img src="images/avatar-1.png" alt="avatar" width="64" height="64">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Data attributes & custom role</h2>
+      <p><small>Selektor atribut berguna untuk menargetkan <code>data-*</code> tanpa menambah kelas.</small></p>
+      <div class="stage">
+        <a href="#" data-role="cta">Tombol CTA (data-role="cta")</a>
+        <a href="#" data-role="secondary">Tombol sekunder</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Gabungan dengan pseudo-class</h2>
+      <p><small>Anda bisa menggabungkan atribut dengan pseudo-class seperti <code>:disabled</code>, <code>:not()</code>, dll.</small></p>
+      <div class="stage">
+        <button disabled>Disabled Button (matched oleh <code>button[disabled]</code>)</button>
+        <button>Active Button</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Praktik: Input placeholder</h2>
+      <p><small>Target input berdasarkan placeholder atau type.</small></p>
+      <div class="stage">
+        <input placeholder="Cari kursus...">
+        <input type="email" placeholder="Email Anda">
+      </div>
+    </div>
+
+  </div>
+
+  <hr style="margin:20px 0">
+  <p><strong>Catatan cepat:</strong></p>
+  <ul>
+    <li><code>[attr]</code> — cocok jika atribut ada.</li>
+    <li><code>[attr="value"]</code> — cocok bila persis sama.</li>
+    <li><code>[attr~="word"]</code> — cocok bila salah satu kata sama.</li>
+    <li><code>[attr|="value"]</code> — cocok jika sama atau diikuti '-'.</li>
+    <li><code>^=, $=, *=</code> — cocok mulai-dengan, berakhir-dengan, mengandung.</li>
+  </ul>
+
+  <footer style="margin-top:18px;color:#666">Versi: contoh dasar — salin file ini dan coba ubah atribut untuk melihat efek selektor langsung.</footer>
+</body>
+</html>

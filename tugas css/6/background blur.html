@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-image: url("https://picsum.photos/1200/800");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BOX TEKS DENGAN BLUR */
+.text-blur-box {
+    padding: 20px 40px;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+
+    background: rgba(255, 255, 255, 0.1); /* transparan */
+    backdrop-filter: blur(10px);           /* efek blur */
+    -webkit-backdrop-filter: blur(10px);   /* untuk Safari */
+
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+</style>
+</head>
+<body>
+
+<div class="text-blur-box">
+    Background Blur Aesthetic
+</div>
+
+</body>
+</html>
